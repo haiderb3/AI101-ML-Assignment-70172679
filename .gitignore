@@ -28,3 +28,6 @@ __pycache__/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+
+# compiled PDFs live in report/, not in report/source/
+*/report/source/*.pdf

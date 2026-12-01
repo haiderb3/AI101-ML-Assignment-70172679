@@ -43,7 +43,7 @@ Fake job advertisements are used to steal personal data and money from job seeke
 that catches most scams without flooding moderators with false alarms. We built one from each posting's free text
 and structured fields, handled the 1:20 imbalance with class weights and a validation-chosen threshold, and measured
 what each kind of feature contributes.
-\textbf{Main finding:} a class-weighted linear SVM on TF-IDF and structured features reaches fraud F1 0.875 and
+\textbf{Main finding:} a class-weighted linear SVM on TF-IDF and structured features reaches fraud F1 0.874 and
 PR-AUC 0.931 on the test set. Combining the two feature types adds 3.7 F1 points over text alone. On postings whose
 text never appeared in training, F1 is 0.841, which is the more realistic estimate.
 
@@ -131,7 +131,7 @@ SVM had the best validation PR-AUC (0.949) and is our selected model. Table~\ref
 Model & Prec. & Rec. & F1 & PR-AUC & ROC-AUC & Acc.\\\midrule
 Always ``real'' & 0.000 & 0.000 & 0.000 & 0.049 & 0.500 & 0.952\\
 LR & 0.922 & 0.836 & \textbf{0.877} & 0.928 & 0.989 & \textbf{0.989}\\
-Linear SVM & 0.908 & \textbf{0.844} & 0.875 & \textbf{0.931} & 0.989 & 0.988\\
+Linear SVM & 0.908 & \textbf{0.844} & 0.874 & \textbf{0.931} & 0.989 & 0.988\\
 Compl.\ NB & 0.767 & 0.719 & 0.742 & 0.850 & 0.983 & 0.976\\
 LightGBM & \textbf{0.934} & 0.773 & 0.846 & 0.928 & \textbf{0.993} & 0.986\\\bottomrule
 \end{tabular}
@@ -141,8 +141,8 @@ LightGBM & \textbf{0.934} & 0.773 & 0.846 & 0.928 & \textbf{0.993} & 0.986\\\bot
 \begin{tabular}{@{}lccccc@{}}\toprule
 Features & Prec. & Rec. & F1 & PR-AUC & ROC-AUC\\\midrule
 Structured only & 0.416 & 0.641 & 0.505 & 0.505 & 0.928\\
-Text only & 0.873 & 0.805 & 0.837 & 0.907 & 0.988\\
-Combined & \textbf{0.908} & \textbf{0.844} & \textbf{0.875} & \textbf{0.931} & \textbf{0.989}\\\bottomrule
+Text only & 0.873 & 0.805 & 0.837 & 0.906 & 0.988\\
+Combined & \textbf{0.908} & \textbf{0.844} & \textbf{0.874} & \textbf{0.931} & \textbf{0.989}\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -151,7 +151,7 @@ Combined & \textbf{0.908} & \textbf{0.844} & \textbf{0.875} & \textbf{0.931} & \
 no fraud at all. Real models span only 97.6--98.9\,\% accuracy, while their F1 ranges from 0.74 to 0.88.
 
 \textbf{Text and structured features together.} Text alone already reaches F1 0.837. Adding the structured fields
-raises F1 to 0.875 (+3.7 points) and PR-AUC by 2.4 points. Structured fields alone are weak (F1 0.505), but they
+raises F1 to 0.874 (+3.7 points) and PR-AUC by 2.4 points. Structured fields alone are weak (F1 0.505), but they
 carry information the words miss: in LightGBM the single most useful feature is \emph{company profile missing}
 (11.9\,\% of total gain), followed by profile length and the company-logo flag.
 
