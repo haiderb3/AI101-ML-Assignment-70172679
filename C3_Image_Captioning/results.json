@@ -1,0 +1,388 @@
+{
+ "hardware": {
+  "device": "cpu",
+  "cpu_cores": 2,
+  "torch": "2.15.0+cu132",
+  "python": "3.11.15"
+ },
+ "split": {
+  "images": {
+   "test": 60,
+   "train": 300,
+   "val": 60
+  },
+  "captions": {
+   "test": 300,
+   "train": 1500,
+   "val": 300
+  }
+ },
+ "stats": {
+  "captions": 2100,
+  "images": 420,
+  "caption_len": {
+   "mean": 10.817619047619047,
+   "median": 10.0,
+   "p95": 17.0,
+   "min": 2,
+   "max": 31
+  },
+  "vocab_before": 1677,
+  "vocab_after": 406,
+  "V_with_specials": 410,
+  "train_token_coverage": 0.8695976154992549,
+  "test_oov_rate": 0.15854392298435618,
+  "top20": [
+   [
+    "a",
+    2408
+   ],
+   [
+    "in",
+    673
+   ],
+   [
+    "the",
+    673
+   ],
+   [
+    "on",
+    433
+   ],
+   [
+    "is",
+    378
+   ],
+   [
+    "dog",
+    335
+   ],
+   [
+    "and",
+    319
+   ],
+   [
+    "with",
+    277
+   ],
+   [
+    "man",
+    248
+   ],
+   [
+    "of",
+    230
+   ],
+   [
+    "two",
+    182
+   ],
+   [
+    "boy",
+    159
+   ],
+   [
+    "people",
+    150
+   ],
+   [
+    "black",
+    141
+   ],
+   [
+    "white",
+    140
+   ],
+   [
+    "girl",
+    135
+   ],
+   [
+    "to",
+    130
+   ],
+   [
+    "are",
+    124
+   ],
+   [
+    "wearing",
+    117
+   ],
+   [
+    "at",
+    111
+   ]
+  ],
+  "truncated_frac": 0.0006666666666666666
+ },
+ "feature_extraction_min": 0.24784228801727295,
+ "merge_train": {
+  "history": [
+   [
+    1,
+    4.812857792295259,
+    4.053501489468689
+   ],
+   [
+    2,
+    3.963537438853196,
+    3.600219454463726
+   ]
+  ],
+  "best_epoch": 2,
+  "best_val_ce": 3.600219454463726,
+  "train_min": 0.039084585507710774,
+  "params": 1130394
+ },
+ "attn_train": {
+  "history": [
+   [
+    1,
+    4.748111935709645,
+    3.9425155626893806
+   ],
+   [
+    2,
+    3.9818965974927036,
+    3.67475156021437
+   ]
+  ],
+  "best_epoch": 2,
+  "best_val_ce": 3.67475156021437,
+  "train_min": 0.24564993778864544,
+  "params": 4647579
+ },
+ "val_bleu": [
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "greedy",
+   "BLEU-1": 0.33978021840897554,
+   "BLEU-2": 0.18431245940851138,
+   "BLEU-3": 8.692941082283338e-104,
+   "BLEU-4": 5.969978362518973e-155
+  },
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "beam k=3",
+   "BLEU-1": 0.36959415900635023,
+   "BLEU-2": 0.19654131260541471,
+   "BLEU-3": 0.06381000362157631,
+   "BLEU-4": 0.03327275279213852
+  },
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "beam k=5",
+   "BLEU-1": 0.36879091905513345,
+   "BLEU-2": 0.20952844510010918,
+   "BLEU-3": 0.0914595215456623,
+   "BLEU-4": 0.04445774341306894
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "greedy",
+   "BLEU-1": 0.16119848848792873,
+   "BLEU-2": 0.0769373261646263,
+   "BLEU-3": 4.665702453190092e-104,
+   "BLEU-4": 3.633348147608261e-155
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "beam k=3",
+   "BLEU-1": 0.2578561184865338,
+   "BLEU-2": 0.12810884211654774,
+   "BLEU-3": 0.060760274956722087,
+   "BLEU-4": 0.03221628435106153
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "beam k=5",
+   "BLEU-1": 0.235416984553081,
+   "BLEU-2": 0.11127616340100463,
+   "BLEU-3": 0.055547228513818124,
+   "BLEU-4": 0.03051266107776046
+  }
+ ],
+ "test": [
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "greedy",
+   "BLEU-1": 0.3011566309147178,
+   "BLEU-2": 0.16963505732227707,
+   "BLEU-3": 8.061801492971564e-104,
+   "BLEU-4": 5.557639152897633e-155,
+   "avg_len": 6.566666666666666,
+   "distinct_words": 6,
+   "unique_captions": 16
+  },
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "beam k=3",
+   "BLEU-1": 0.3379738973077398,
+   "BLEU-2": 0.20200701175411057,
+   "BLEU-3": 0.09245034960511835,
+   "BLEU-4": 0.04342750412588982,
+   "avg_len": 5.533333333333333,
+   "distinct_words": 6,
+   "unique_captions": 9
+  },
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "beam k=5",
+   "BLEU-1": 0.351934221915435,
+   "BLEU-2": 0.21587880075308896,
+   "BLEU-3": 0.10214930334103467,
+   "BLEU-4": 0.04735859569365468,
+   "avg_len": 5.25,
+   "distinct_words": 6,
+   "unique_captions": 8
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "greedy",
+   "BLEU-1": 0.16602320960735875,
+   "BLEU-2": 0.08693500450301457,
+   "BLEU-3": 5.0061203589708235e-104,
+   "BLEU-4": 3.798871380944977e-155,
+   "avg_len": 5.916666666666667,
+   "distinct_words": 3,
+   "unique_captions": 5
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "beam k=3",
+   "BLEU-1": 0.2729119138255276,
+   "BLEU-2": 0.15250984141910634,
+   "BLEU-3": 0.08788267925105875,
+   "BLEU-4": 0.0550977768620619,
+   "avg_len": 5.333333333333333,
+   "distinct_words": 4,
+   "unique_captions": 6
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "beam k=5",
+   "BLEU-1": 0.262939361201187,
+   "BLEU-2": 0.14724009329816487,
+   "BLEU-3": 0.08591858915728305,
+   "BLEU-4": 0.05434350773768993,
+   "avg_len": 5.25,
+   "distinct_words": 4,
+   "unique_captions": 6
+  }
+ ],
+ "test_ref_distinct_words": 593,
+ "test_ref_mean_len": 11.08,
+ "best_val_config": [
+  "Model 1 (merge)",
+  "beam k=5"
+ ],
+ "error_profile": {
+  "config": [
+   "Model 1 (merge)",
+   "beam k=5"
+  ],
+  "categories": {
+   "gender": {
+    "errors": 13,
+    "mentions": 40,
+    "error_rate": 0.325
+   }
+  },
+  "gender_pred": {
+   "male": 40,
+   "female": 0
+  },
+  "gender_ref": {
+   "male": 31,
+   "female": 21
+  }
+ },
+ "examples": [
+  {
+   "image": "3502897880_8392d0e4de.jpg",
+   "tag": "good",
+   "sentence_bleu4": 0.21771262023986562,
+   "pred_best": "a man in the <unk>",
+   "pred_other": "a man in a <unk> <unk>",
+   "refs": [
+    "a boy in blue jumps his skateboard off some steps while his friends watch",
+    "a boy in blue jumps on a skateboard while two others watch him",
+    "a group of skaters are at a skate park",
+    "a man in a blue shirt is performing a skateboarding trick near stiars while two other men watch",
+    "three skateboarders are in a park"
+   ]
+  },
+  {
+   "image": "3401902253_cd27e6d0fe.jpg",
+   "tag": "good",
+   "sentence_bleu4": 0.16068568378893033,
+   "pred_best": "a dog in the <unk>",
+   "pred_other": "a <unk> <unk> <unk>",
+   "refs": [
+    "a black and white dog leaping out of the water",
+    "a brown and white large dog plays in the water",
+    "a dog runs through water",
+    "a large black and white dog runs in the ocean water",
+    "a wet dog emerges from deep water"
+   ]
+  },
+  {
+   "image": "3557316485_574a5f7a89.jpg",
+   "tag": "good",
+   "sentence_bleu4": 0.16068568378893033,
+   "pred_best": "a man in the <unk>",
+   "pred_other": "a man in a <unk> <unk>",
+   "refs": [
+    "a man skateboarding",
+    "a person is skateboarding in a skate hole",
+    "a skateboarder approaches a ramp",
+    "a skateboarder riding up to a slope",
+    "a skateboarder skates in the pool"
+   ]
+  },
+  {
+   "image": "3165826902_6bf9c4bdb2.jpg",
+   "tag": "poor",
+   "sentence_bleu4": 0.01976560930094397,
+   "pred_best": "a <unk> <unk> <unk> <unk>",
+   "pred_other": "a man in a <unk> <unk>",
+   "refs": [
+    "a boy is skating along a ledge in an indoor skate center",
+    "a guy on rollerblades is grinding on a rail in a skate park",
+    "a rollerblader grinding down a narrow platform at an indoor skate park",
+    "a roller blader grinds a rail at an indoor skate park",
+    "young man with white helmet is rollerblading on a ledge"
+   ]
+  },
+  {
+   "image": "2261962622_e9318a95eb.jpg",
+   "tag": "poor",
+   "sentence_bleu4": 0.02129764696972561,
+   "pred_best": "a man in the <unk>",
+   "pred_other": "a man in a <unk> <unk>",
+   "refs": [
+    "a closeup of a girl from the backside playing a game on a screen",
+    "a girl is playing a video game on a life sized screen",
+    "a woman in jeans plays a video game in front of a large screen",
+    "a woman plays a video boxing game on a big screen",
+    "a woman watching herself on a big screen while she is playing a boxing video game"
+   ]
+  },
+  {
+   "image": "2866974237_e3c1e267c0.jpg",
+   "tag": "poor",
+   "sentence_bleu4": 0.023505403213046533,
+   "pred_best": "a man in the <unk>",
+   "pred_other": "a man in a <unk> <unk>",
+   "refs": [
+    "a person wearing a bright pink wig and a yellow shirt facing away and looking at the ocean",
+    "a person with neon pink hair and yellow shirt is looking out across a beach",
+    "a person with pink hair looking out at a beach",
+    "girl wearing a pink wig standing on the shore of a beach",
+    "the person at the beach is wearing a pink wig"
+   ]
+  }
+ ],
+ "total_runtime_note": "see per-stage timings above"
+}
