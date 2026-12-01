@@ -1,0 +1,195 @@
+% AI-101 ML Assignment -- Task A1 report. Compile: pdflatex ROLLNO_A1_Report.tex (twice)
+% ---- Fill in your details here -------------------------------------------
+\newcommand{\StudentName}{[Student Name]}
+\newcommand{\RollNo}{[Roll Number]}
+\newcommand{\Section}{[Section]}
+\newcommand{\GitUser}{[username]}
+% ---------------------------------------------------------------------------
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=18mm,right=18mm,top=18mm,bottom=18mm,columnsep=6mm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=3pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{float,array}
+\definecolor{secgray}{gray}{0.2}
+\titleformat{\section}{\color{secgray}\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 2pt}{2pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{3pt plus 1pt}{1pt}
+\setlength{\textfloatsep}{7pt plus 2pt}
+\setlength{\floatsep}{5pt plus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt}
+\setlength{\tabcolsep}{4pt}
+\pagestyle{plain}
+
+\begin{document}
+\twocolumn[{%
+\begin{center}
+{\small\textsc{The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}}\\[2pt]
+{\LARGE\bfseries Task A1: Breast Cancer Diagnosis from Cell-Nucleus Measurements}\\[5pt]
+{\large \StudentName\quad\textbar\quad Roll No. \RollNo\quad\textbar\quad Section \Section}\\[3pt]
+{\footnotesize Repository: \texttt{https://github.com/\GitUser/AI101-ML-Assignment-\RollNo}\quad\textbar\quad Instructor: Dr. Muhammad Awais, AI Architect}
+\end{center}
+\vspace{-2pt}\hrule\vspace{8pt}
+}]
+
+\section{Introduction}
+Fine-needle aspiration (FNA) is a cheap, minimally invasive biopsy, and a model that flags likely malignant masses from
+nucleus measurements can help pathologists decide which slides to review first. In screening, a missed cancer costs
+far more than a false alarm, so we judge models by recall and F1 on the malignant class and by ROC-AUC, not by accuracy.
+We compared six tuned classifiers with 5-fold cross-validation (CV), chose a decision threshold on out-of-fold
+predictions, and tested whether removing redundant, correlated features changes performance.
+\textbf{Main finding:} an MLP (one hidden layer of 32 units, strong L2) gave the best CV F1 ($0.970\pm0.021$). On the
+untouched test set it reached recall 0.952, precision 1.000 and ROC-AUC 0.997. Lowering the threshold to 0.30 raised
+test recall to 0.976 with no false positives.
+
+\section{Problem Statement}
+Given $\mathbf{x}\in\mathbb{R}^{30}$, the mean, standard error and ``worst'' (mean of the three largest) value of ten
+nucleus properties of one FNA image, learn $f:\mathbf{x}\mapsto y\in\{0,1\}$, where $y=1$ means \emph{malignant} (the positive
+class) and $y=0$ means benign. This is supervised binary classification. Success means high recall and
+F1 on the malignant class and high ROC-AUC. There are two constraints: false negatives cost far more than false
+positives, and the classes are mildly imbalanced (37\,\% malignant).
+
+\section{Dataset Used}
+We use the Breast Cancer Wisconsin (Diagnostic) dataset [1] (UCI id 17, CC BY 4.0), loaded with
+\texttt{sklearn.datasets.load\_breast\_cancer}. Features were computed from digitised FNA images of breast masses
+(University of Wisconsin Hospitals). For each nucleus the image analysis measured radius, texture, perimeter, area,
+smoothness, compactness, concavity, concave points, symmetry and fractal dimension. There are no missing values and no
+duplicate rows, so no rows were removed. The only preprocessing is re-coding the target so that malignant = 1, and
+standard scaling, which sits inside each pipeline.
+
+\section{Dataset Statistics}
+\begin{table}[H]\centering\small
+\caption{Dataset statistics.}\label{tab:stats}
+\begin{tabular}{@{}lr@{}}\toprule
+Property & Value\\\midrule
+Samples (after cleaning) & 569\\
+Features (numeric / categorical / text) & 30 / 0 / 0\\
+Target classes & malignant (1) / benign (0)\\
+Class distribution & 212 (37.3\,\%) / 357 (62.7\,\%)\\
+Missing values / duplicate rows & 0\,\% / 0\\
+Feature pairs with $|r|>0.9$ & 21\\
+Train / test (malignant) & 455 (170) / 114 (42)\\\bottomrule
+\end{tabular}
+\end{table}
+The features are highly redundant. Radius, perimeter and area are almost the same measurement ($r=0.998$ between
+mean radius and mean perimeter, $0.987$ with mean area), and the ``worst'' values track the means
+(Fig.~\ref{fig:corr}). Malignant masses are larger and more concave: the mean of \emph{worst concave points} is 0.182
+for malignant masses against 0.074 for benign ones.
+\begin{figure}[H]\centering
+\includegraphics[width=0.93\columnwidth]{A1_report_fig1_corr.png}
+\caption{Correlation of the ten ``mean'' features (full $30\times30$ heat-map in the notebook).}\label{fig:corr}
+\end{figure}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{A1_report_fig2_results.png}
+\caption{(a) Test ROC curves; the $x$-axis is zoomed to 0--0.3. (b) MLP confusion matrix at $t=0.5$. (c) Training-set OOF recall and precision against the threshold, with the chosen thresholds marked.}\label{fig:res}
+\end{figure*}
+
+\section{Methodology}
+\subsection{Learning Setting}
+This is supervised binary classification. The baseline is Logistic Regression (LR): it is linear and its coefficients
+are interpretable. We add two kernel or instance-based models, an RBF SVM and $k$-NN; two tree ensembles, Random
+Forest (RF) and Gradient Boosting (GB); and an MLP. A majority-class dummy shows how accuracy can mislead. LR, SVM,
+$k$-NN and the MLP use \texttt{Pipeline(StandardScaler, model)}. The trees need no scaling.
+
+\subsection{Data Split Approach}
+We use a stratified 80/20 train/test split with seed 42 (Table~\ref{tab:stats}). Every model is tuned by
+\texttt{GridSearchCV} with 5-fold \texttt{StratifiedKFold} (shuffled, seed 42) on the training set only, using
+\texttt{refit="f1"}. The best model was chosen by CV F1 \emph{before} looking at the test set. The decision threshold
+was chosen on out-of-fold (OOF) probabilities of the training set. Scaling is fitted inside each CV fold, and the test
+set is used exactly once.
+
+\subsection{Parameter Settings}
+Table~\ref{tab:hp} lists each model's search grid and the values selected by CV (all other settings are scikit-learn
+defaults, \texttt{random\_state}=42). Tuning all six grids took 65\,s on a 2-core Intel Xeon CPU.
+\begin{table}[tb]\centering\footnotesize
+\caption{Hyperparameter settings (5-fold CV grid, criterion F1).}\label{tab:hp}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{1.55cm}@{}}\toprule
+Model & Search space & Selected\\\midrule
+LR & $C\in\{0.01,0.1,1,10,100\}$, L2 & $C=1$\\
+SVM (RBF) & $C\in\{0.1,1,10,100\}$, $\gamma\in\{$scale$,10^{-3},10^{-2},10^{-1}\}$ & $C{=}10$, scale\\
+$k$-NN & $k\in\{3,5,7,9,11,15\}$, uniform/distance & $k{=}3$, unif.\\
+RF & trees $\{200,500\}$, depth $\{$None$,5,10\}$, max\_feat.\ $\{\sqrt{d},0.3\}$ & 200, None, 0.3\\
+GB & trees $\{100,300\}$, lr $\{0.05,0.1\}$, depth $\{2,3\}$ & 300, 0.05, 2\\
+MLP & hidden $\{(16),(32),(32,16)\}$, $\alpha\in\{10^{-4},10^{-2},1\}$; Adam, ReLU, max 2000 it. & (32), $\alpha{=}1$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+Table~\ref{tab:res} compares all models on the same 114 test samples. Fig.~\ref{fig:res} shows the ROC curves, the
+confusion matrix of the selected model and the threshold study.
+\begin{table}[tb]\centering\footnotesize
+\caption{CV F1 (mean$\pm$sd, training set) and test-set results at threshold 0.5 (malignant = positive). Best test value in bold.}\label{tab:res}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+Model & CV F1 & Acc. & Prec. & Rec. & F1 & AUC & FN\\\midrule
+Majority & -- & 0.632 & 0.000 & 0.000 & 0.000 & 0.500 & 42\\
+LR & .964$\pm$.021 & 0.965 & 0.975 & 0.929 & 0.951 & 0.996 & 3\\
+SVM & .967$\pm$.011 & 0.974 & \textbf{1.000} & 0.929 & 0.963 & 0.993 & 3\\
+$k$-NN & .963$\pm$.025 & 0.939 & 0.973 & 0.857 & 0.911 & 0.982 & 6\\
+RF & .961$\pm$.023 & 0.974 & \textbf{1.000} & 0.929 & 0.963 & 0.993 & 3\\
+GB & .962$\pm$.015 & 0.965 & \textbf{1.000} & 0.905 & 0.950 & 0.993 & 4\\
+MLP & \textbf{.970$\pm$.021} & \textbf{0.982} & \textbf{1.000} & \textbf{0.952} & \textbf{0.976} & \textbf{0.997} & \textbf{2}\\\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Analysis}
+\textbf{Best model and why accuracy misleads.} The MLP has the highest CV F1. However, LR, SVM and MLP all lie within
+one CV standard deviation of each other ($\approx$0.02), so the honest conclusion is that this problem is almost
+linearly separable after scaling. Any of the three is a sound choice, and LR is the most interpretable. Accuracy
+misleads because a model that always predicts ``benign'' already scores 63.2\,\% while missing every cancer
+(Table~\ref{tab:res}). Accuracy also hides \emph{which} error is made: SVM and RF both reach 97.4\,\% accuracy with 3
+missed cancers.
+
+\textbf{Threshold study.} The threshold was lowered from 0.5 in steps of 0.01 using training-set OOF probabilities
+(Fig.~\ref{fig:res}c). At $t=0.5$, OOF recall is already 0.959, which meets the required 0.95, so the 0.95 target
+needs no change and costs no precision. With only 42 malignant test cases, each miss moves recall by 2.4 points, so we
+also targeted an OOF recall of 0.98. That gives $t=0.30$ and costs 2.2 points of OOF precision (0.982$\rightarrow$0.960).
+On the test set, $t=0.30$ cuts false negatives from 2 to 1 (recall 0.976, F1 0.988) with still 0 false positives.
+Lowering the threshold trades false positives for false negatives. The last missed cancer has $P=0.057$, and catching
+it requires $t=0.05$, which produces 11 false positives (precision 0.79). The safety threshold is therefore a clinical
+cost decision, not a modelling one.
+
+\textbf{Feature importance and correlated features.} Random Forest ranks size and shape features highest: \emph{worst
+perimeter} (0.206), \emph{worst area} (0.164), \emph{worst concave points} (0.142) and \emph{mean concave points}
+(0.129). LR's largest standardised coefficients are \emph{worst texture} (+1.43), \emph{radius error} (+1.23) and
+\emph{worst symmetry} (+1.06). Because radius, perimeter and area are collinear, LR spreads their weight across all
+of them, so individual coefficients should not be read as independent effects. We dropped one feature of every pair
+with $|r|>0.95$, computed on the training set (7 features, leaving 23), and re-tuned the MLP. CV F1 was unchanged
+(0.970) and the test result was identical (F1 0.976, AUC 0.996). A stricter $|r|>0.9$ cut (10 features, leaving 20)
+gave CV F1 0.973 but one more missed cancer on the test set (F1 0.963). The redundant features add no information,
+and removing them makes the model simpler.
+
+\textbf{Error analysis.} Both missed cancers sit inside the benign cluster. Case \#73 ($P=0.057$) has mean radius
+13.8, below the malignant median of 17.3, and moderate concavity. Case \#205 ($P=0.49$) is borderline on every
+feature. These cases come from overlapping feature distributions, and no threshold choice separates them cheaply.
+\emph{Limitations:} the test set is small (114 cases), the data come from one hospital, and no external validation
+was done.
+
+\section{Conclusion}
+On standardised nucleus features, simple models (LR, RBF-SVM, a small MLP) all reach test ROC-AUC $\geq0.993$. A
+threshold chosen on OOF predictions, rather than on the test set, gives a principled way to put recall first. Next we
+would calibrate the probabilities, report confidence intervals with repeated CV, and validate on an external FNA cohort.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic, model Claude Opus 5.5) to write the notebook code, run the training and evaluation, produce
+the figures and draft the text of this report. The following parts were generated or substantially assisted by AI: all
+cells of \texttt{A1\_notebook.ipynb} and all sections of this report. I verified this content by re-running the
+notebook from top to bottom and checking every number in this report against the notebook output, and by checking the
+methods against the assignment brief and the scikit-learn documentation. All experiments, results and analysis in this
+report were produced and checked by me, and I take full responsibility for this work.
+
+{\small
+\section*{References}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\leftskip}{-1em}
+\item[{[1]}] W. Wolberg, O. Mangasarian, N. Street, W. Street, ``Breast Cancer Wisconsin (Diagnostic),'' UCI Machine Learning Repository, 1993. doi:10.24432/C5DW2B.
+\item[{[2]}] W. N. Street, W. H. Wolberg, O. L. Mangasarian, ``Nuclear feature extraction for breast tumor diagnosis,'' Proc.\ SPIE 1905, pp.~861--870, 1993.
+\item[{[3]}] F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, vol.~12, pp.~2825--2830, 2011.
+\end{itemize}}
+\end{document}
