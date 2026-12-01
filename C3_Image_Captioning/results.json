@@ -7,380 +7,475 @@
  },
  "split": {
   "images": {
-   "test": 60,
-   "train": 300,
-   "val": 60
+   "test": 1091,
+   "train": 6000,
+   "val": 1000
   },
   "captions": {
-   "test": 300,
-   "train": 1500,
-   "val": 300
+   "test": 5455,
+   "train": 30000,
+   "val": 5000
   }
  },
  "stats": {
-  "captions": 2100,
-  "images": 420,
+  "captions": 40455,
+  "images": 8091,
   "caption_len": {
-   "mean": 10.817619047619047,
+   "mean": 10.797058460017302,
    "median": 10.0,
-   "p95": 17.0,
-   "min": 2,
-   "max": 31
+   "p95": 18.0,
+   "min": 1,
+   "max": 36
   },
-  "vocab_before": 1677,
-  "vocab_after": 406,
-  "V_with_specials": 410,
-  "train_token_coverage": 0.8695976154992549,
-  "test_oov_rate": 0.15854392298435618,
+  "vocab_before": 7383,
+  "vocab_after": 2542,
+  "V_with_specials": 2546,
+  "train_token_coverage": 0.9748601629325391,
+  "test_oov_rate": 0.03214529331514325,
   "top20": [
    [
     "a",
-    2408
+    47007
    ],
    [
     "in",
-    673
+    14059
    ],
    [
     "the",
-    673
+    13601
    ],
    [
     "on",
-    433
+    8054
    ],
    [
     "is",
-    378
-   ],
-   [
-    "dog",
-    335
+    6963
    ],
    [
     "and",
-    319
+    6565
+   ],
+   [
+    "dog",
+    5981
    ],
    [
     "with",
-    277
+    5743
    ],
    [
     "man",
-    248
+    5331
    ],
    [
     "of",
-    230
+    4947
    ],
    [
     "two",
-    182
-   ],
-   [
-    "boy",
-    159
-   ],
-   [
-    "people",
-    150
-   ],
-   [
-    "black",
-    141
+    4201
    ],
    [
     "white",
-    140
+    3017
    ],
    [
-    "girl",
-    135
+    "black",
+    2869
    ],
    [
-    "to",
-    130
+    "boy",
+    2676
    ],
    [
     "are",
-    124
+    2595
+   ],
+   [
+    "girl",
+    2524
+   ],
+   [
+    "woman",
+    2486
+   ],
+   [
+    "to",
+    2367
    ],
    [
     "wearing",
-    117
+    2284
    ],
    [
-    "at",
-    111
+    "people",
+    2213
    ]
   ],
-  "truncated_frac": 0.0006666666666666666
+  "truncated_frac": 0.0003333333333333333
  },
- "feature_extraction_min": 0.24784228801727295,
+ "feature_extraction_min": 9.76522288719813,
  "merge_train": {
   "history": [
    [
     1,
-    4.812857792295259,
-    4.053501489468689
+    3.859646594420344,
+    3.17999566588058
    ],
    [
     2,
-    3.963537438853196,
-    3.600219454463726
+    3.03728397237291,
+    2.956047510431889
+   ],
+   [
+    3,
+    2.7953824764265964,
+    2.871342732034529
+   ],
+   [
+    4,
+    2.6446115967731307,
+    2.8175377956852494
+   ],
+   [
+    5,
+    2.533573729357905,
+    2.7967339975774865
+   ],
+   [
+    6,
+    2.446305791677391,
+    2.79704057869505
+   ],
+   [
+    7,
+    2.372210297258983,
+    2.7971819047079176
+   ],
+   [
+    8,
+    2.310667388268597,
+    2.803923519768284
    ]
   ],
-  "best_epoch": 2,
-  "best_val_ce": 3.600219454463726,
-  "train_min": 0.039084585507710774,
-  "params": 1130394
+  "best_epoch": 5,
+  "best_val_ce": 2.7967339975774865,
+  "train_min": 31.56075477997462,
+  "params": 2226162
  },
  "attn_train": {
   "history": [
    [
     1,
-    4.748111935709645,
-    3.9425155626893806
+    4.168271961817929,
+    3.4635371751219224
    ],
    [
     2,
-    3.9818965974927036,
-    3.67475156021437
+    3.3275416026281395,
+    3.114919363938852
+   ],
+   [
+    3,
+    3.0249116488014822,
+    2.9542221040555066
+   ],
+   [
+    4,
+    2.828594686996564,
+    2.856065915255569
+   ],
+   [
+    5,
+    2.6764686809208635,
+    2.7941191468976747
+   ],
+   [
+    6,
+    2.548637653979686,
+    2.75945160960148
+   ],
+   [
+    7,
+    2.4367539923225876,
+    2.7378004196253336
+   ],
+   [
+    8,
+    2.335871966678635,
+    2.7261228070862504
+   ],
+   [
+    9,
+    2.241395766432703,
+    2.7235716912604184
+   ],
+   [
+    10,
+    2.1566160076500687,
+    2.7303349744287284
+   ],
+   [
+    11,
+    2.0768999933834422,
+    2.7360863158849873
+   ],
+   [
+    12,
+    1.9996251958615827,
+    2.7423875701079243
    ]
   ],
-  "best_epoch": 2,
-  "best_val_ce": 3.67475156021437,
-  "train_min": 0.24564993778864544,
-  "params": 4647579
+  "best_epoch": 9,
+  "best_val_ce": 2.7235716912604184,
+  "train_min": 55.680121370156606,
+  "params": 6290163
  },
  "val_bleu": [
   {
    "model": "Model 1 (merge)",
    "decoding": "greedy",
-   "BLEU-1": 0.33978021840897554,
-   "BLEU-2": 0.18431245940851138,
-   "BLEU-3": 8.692941082283338e-104,
-   "BLEU-4": 5.969978362518973e-155
+   "BLEU-1": 0.5618057406913712,
+   "BLEU-2": 0.3810575269694249,
+   "BLEU-3": 0.24800185579082898,
+   "BLEU-4": 0.16082937689265533
   },
   {
    "model": "Model 1 (merge)",
    "decoding": "beam k=3",
-   "BLEU-1": 0.36959415900635023,
-   "BLEU-2": 0.19654131260541471,
-   "BLEU-3": 0.06381000362157631,
-   "BLEU-4": 0.03327275279213852
+   "BLEU-1": 0.6023294509151415,
+   "BLEU-2": 0.42005304529622484,
+   "BLEU-3": 0.2832219348087496,
+   "BLEU-4": 0.18872622334190056
   },
   {
    "model": "Model 1 (merge)",
    "decoding": "beam k=5",
-   "BLEU-1": 0.36879091905513345,
-   "BLEU-2": 0.20952844510010918,
-   "BLEU-3": 0.0914595215456623,
-   "BLEU-4": 0.04445774341306894
+   "BLEU-1": 0.6084793199958536,
+   "BLEU-2": 0.42327184528904294,
+   "BLEU-3": 0.28489726180436686,
+   "BLEU-4": 0.1883809268475071
   },
   {
    "model": "Model 2 (attention)",
    "decoding": "greedy",
-   "BLEU-1": 0.16119848848792873,
-   "BLEU-2": 0.0769373261646263,
-   "BLEU-3": 4.665702453190092e-104,
-   "BLEU-4": 3.633348147608261e-155
+   "BLEU-1": 0.6183930300096805,
+   "BLEU-2": 0.43811765035529443,
+   "BLEU-3": 0.3024775652477459,
+   "BLEU-4": 0.20599594257329334
   },
   {
    "model": "Model 2 (attention)",
    "decoding": "beam k=3",
-   "BLEU-1": 0.2578561184865338,
-   "BLEU-2": 0.12810884211654774,
-   "BLEU-3": 0.060760274956722087,
-   "BLEU-4": 0.03221628435106153
+   "BLEU-1": 0.6454191648259178,
+   "BLEU-2": 0.46353158963927277,
+   "BLEU-3": 0.3247702103270592,
+   "BLEU-4": 0.22312185892325398
   },
   {
    "model": "Model 2 (attention)",
    "decoding": "beam k=5",
-   "BLEU-1": 0.235416984553081,
-   "BLEU-2": 0.11127616340100463,
-   "BLEU-3": 0.055547228513818124,
-   "BLEU-4": 0.03051266107776046
+   "BLEU-1": 0.6427930924236447,
+   "BLEU-2": 0.46481650191041946,
+   "BLEU-3": 0.3269257280032572,
+   "BLEU-4": 0.22563810468628523
   }
  ],
  "test": [
   {
    "model": "Model 1 (merge)",
    "decoding": "greedy",
-   "BLEU-1": 0.3011566309147178,
-   "BLEU-2": 0.16963505732227707,
-   "BLEU-3": 8.061801492971564e-104,
-   "BLEU-4": 5.557639152897633e-155,
-   "avg_len": 6.566666666666666,
-   "distinct_words": 6,
-   "unique_captions": 16
+   "BLEU-1": 0.5571393860856888,
+   "BLEU-2": 0.38121318580312646,
+   "BLEU-3": 0.25272068827969485,
+   "BLEU-4": 0.16591410277020777,
+   "avg_len": 11.317140238313474,
+   "distinct_words": 357,
+   "unique_captions": 935
   },
   {
    "model": "Model 1 (merge)",
    "decoding": "beam k=3",
-   "BLEU-1": 0.3379738973077398,
-   "BLEU-2": 0.20200701175411057,
-   "BLEU-3": 0.09245034960511835,
-   "BLEU-4": 0.04342750412588982,
-   "avg_len": 5.533333333333333,
-   "distinct_words": 6,
-   "unique_captions": 9
+   "BLEU-1": 0.5919422408414298,
+   "BLEU-2": 0.4099890527403126,
+   "BLEU-3": 0.2805371103810896,
+   "BLEU-4": 0.19140019768240524,
+   "avg_len": 10.283226397800183,
+   "distinct_words": 325,
+   "unique_captions": 862
   },
   {
    "model": "Model 1 (merge)",
    "decoding": "beam k=5",
-   "BLEU-1": 0.351934221915435,
-   "BLEU-2": 0.21587880075308896,
-   "BLEU-3": 0.10214930334103467,
-   "BLEU-4": 0.04735859569365468,
-   "avg_len": 5.25,
-   "distinct_words": 6,
-   "unique_captions": 8
+   "BLEU-1": 0.5987111713498205,
+   "BLEU-2": 0.4157731460321887,
+   "BLEU-3": 0.28448819036532635,
+   "BLEU-4": 0.19310793439320775,
+   "avg_len": 9.661778185151237,
+   "distinct_words": 309,
+   "unique_captions": 819
   },
   {
    "model": "Model 2 (attention)",
    "decoding": "greedy",
-   "BLEU-1": 0.16602320960735875,
-   "BLEU-2": 0.08693500450301457,
-   "BLEU-3": 5.0061203589708235e-104,
-   "BLEU-4": 3.798871380944977e-155,
-   "avg_len": 5.916666666666667,
-   "distinct_words": 3,
-   "unique_captions": 5
+   "BLEU-1": 0.588482663920357,
+   "BLEU-2": 0.4118476948057884,
+   "BLEU-3": 0.28018220937833815,
+   "BLEU-4": 0.1863097317237543,
+   "avg_len": 10.680109990834097,
+   "distinct_words": 364,
+   "unique_captions": 999
   },
   {
    "model": "Model 2 (attention)",
    "decoding": "beam k=3",
-   "BLEU-1": 0.2729119138255276,
-   "BLEU-2": 0.15250984141910634,
-   "BLEU-3": 0.08788267925105875,
-   "BLEU-4": 0.0550977768620619,
-   "avg_len": 5.333333333333333,
-   "distinct_words": 4,
-   "unique_captions": 6
+   "BLEU-1": 0.6239970143683523,
+   "BLEU-2": 0.44491831758869277,
+   "BLEU-3": 0.31170931520970585,
+   "BLEU-4": 0.21373492914060221,
+   "avg_len": 9.824014665444546,
+   "distinct_words": 346,
+   "unique_captions": 963
   },
   {
    "model": "Model 2 (attention)",
    "decoding": "beam k=5",
-   "BLEU-1": 0.262939361201187,
-   "BLEU-2": 0.14724009329816487,
-   "BLEU-3": 0.08591858915728305,
-   "BLEU-4": 0.05434350773768993,
-   "avg_len": 5.25,
-   "distinct_words": 4,
-   "unique_captions": 6
+   "BLEU-1": 0.6305645366319104,
+   "BLEU-2": 0.45526644097229757,
+   "BLEU-3": 0.3224664360900103,
+   "BLEU-4": 0.22340798531303183,
+   "avg_len": 9.317140238313474,
+   "distinct_words": 343,
+   "unique_captions": 927
   }
  ],
- "test_ref_distinct_words": 593,
- "test_ref_mean_len": 11.08,
+ "test_ref_distinct_words": 3338,
+ "test_ref_mean_len": 10.749770852428965,
  "best_val_config": [
-  "Model 1 (merge)",
+  "Model 2 (attention)",
   "beam k=5"
  ],
  "error_profile": {
   "config": [
-   "Model 1 (merge)",
+   "Model 2 (attention)",
    "beam k=5"
   ],
   "categories": {
+   "action (-ing verb)": {
+    "errors": 598,
+    "mentions": 990,
+    "error_rate": 0.604040404040404
+   },
    "gender": {
-    "errors": 13,
-    "mentions": 40,
-    "error_rate": 0.325
+    "errors": 106,
+    "mentions": 606,
+    "error_rate": 0.17491749174917492
+   },
+   "count": {
+    "errors": 162,
+    "mentions": 309,
+    "error_rate": 0.5242718446601942
+   },
+   "colour": {
+    "errors": 288,
+    "mentions": 680,
+    "error_rate": 0.4235294117647059
    }
   },
   "gender_pred": {
-   "male": 40,
-   "female": 0
+   "male": 407,
+   "female": 234
   },
   "gender_ref": {
-   "male": 31,
-   "female": 21
+   "male": 597,
+   "female": 319
   }
  },
  "examples": [
   {
-   "image": "3502897880_8392d0e4de.jpg",
+   "image": "1413956047_c826f90c8b.jpg",
    "tag": "good",
-   "sentence_bleu4": 0.21771262023986562,
-   "pred_best": "a man in the <unk>",
-   "pred_other": "a man in a <unk> <unk>",
+   "sentence_bleu4": 1.0,
+   "pred_best": "three men are standing on a mountain",
+   "pred_other": "a group of people are standing in front of a mountain",
    "refs": [
-    "a boy in blue jumps his skateboard off some steps while his friends watch",
-    "a boy in blue jumps on a skateboard while two others watch him",
-    "a group of skaters are at a skate park",
-    "a man in a blue shirt is performing a skateboarding trick near stiars while two other men watch",
-    "three skateboarders are in a park"
+    "these three young men are standing on a mountaintop",
+    "three are standing on a mountain",
+    "three men are standing on top of a mountain",
+    "three men posing with scenic mountains in the background",
+    "three men standing in front of a mountain peak"
    ]
   },
   {
-   "image": "3401902253_cd27e6d0fe.jpg",
+   "image": "2714699748_c9270dd5aa.jpg",
    "tag": "good",
-   "sentence_bleu4": 0.16068568378893033,
-   "pred_best": "a dog in the <unk>",
-   "pred_other": "a <unk> <unk> <unk>",
+   "sentence_bleu4": 1.0,
+   "pred_best": "two dogs are playing together",
+   "pred_other": "two dogs play with each other",
    "refs": [
-    "a black and white dog leaping out of the water",
-    "a brown and white large dog plays in the water",
-    "a dog runs through water",
-    "a large black and white dog runs in the ocean water",
-    "a wet dog emerges from deep water"
+    "two bulldogs playing on the floor",
+    "two dogs are playing and wrestling with each other",
+    "two dogs are playing together on white carpet near a couch",
+    "two dogs playing on carpet",
+    "two dogs wrestle"
    ]
   },
   {
-   "image": "3557316485_574a5f7a89.jpg",
+   "image": "2491343114_a3e35a2a3a.jpg",
    "tag": "good",
-   "sentence_bleu4": 0.16068568378893033,
-   "pred_best": "a man in the <unk>",
-   "pred_other": "a man in a <unk> <unk>",
+   "sentence_bleu4": 1.0,
+   "pred_best": "a dog running on the beach",
+   "pred_other": "a dog runs on the beach",
    "refs": [
-    "a man skateboarding",
-    "a person is skateboarding in a skate hole",
-    "a skateboarder approaches a ramp",
-    "a skateboarder riding up to a slope",
-    "a skateboarder skates in the pool"
+    "a dog running on the beach",
+    "a dog runs across sand",
+    "a dog walks on the beach",
+    "a skinny brown dog runs across the wet sand with his mouth open",
+    "the dog is running through the wet sand"
    ]
   },
   {
-   "image": "3165826902_6bf9c4bdb2.jpg",
+   "image": "3090600019_8808fe7a9d.jpg",
    "tag": "poor",
-   "sentence_bleu4": 0.01976560930094397,
-   "pred_best": "a <unk> <unk> <unk> <unk>",
-   "pred_other": "a man in a <unk> <unk>",
+   "sentence_bleu4": 0.0,
+   "pred_best": "two women walking down the street",
+   "pred_other": "a woman in a red shirt and black skirt is standing on the sidewalk",
    "refs": [
-    "a boy is skating along a ledge in an indoor skate center",
-    "a guy on rollerblades is grinding on a rail in a skate park",
-    "a rollerblader grinding down a narrow platform at an indoor skate park",
-    "a roller blader grinds a rail at an indoor skate park",
-    "young man with white helmet is rollerblading on a ledge"
+    "a man and a woman dressed as a prisoner and sexy police officer",
+    "a man dresses as a prisoner and a woman dressed as a cop on a sidewalk",
+    "an attractive police lady and a jailbird pose for a photo",
+    "man stands next to woman dressed up as a fake police officer",
+    "there is a woman in a sexy cop uniform and a guy dressed as a prisoner standing outdoors"
    ]
   },
   {
-   "image": "2261962622_e9318a95eb.jpg",
+   "image": "2973272684_4d63cbc241.jpg",
    "tag": "poor",
-   "sentence_bleu4": 0.02129764696972561,
-   "pred_best": "a man in the <unk>",
-   "pred_other": "a man in a <unk> <unk>",
+   "sentence_bleu4": 0.0,
+   "pred_best": "two girls are playing soccer",
+   "pred_other": "a man in a red shirt and white shorts is standing on the ground",
    "refs": [
-    "a closeup of a girl from the backside playing a game on a screen",
-    "a girl is playing a video game on a life sized screen",
-    "a woman in jeans plays a video game in front of a large screen",
-    "a woman plays a video boxing game on a big screen",
-    "a woman watching herself on a big screen while she is playing a boxing video game"
+    "a football player in a gold helmet is running with a football",
+    "a football player in a purple jersey is running the ball in for a touchdown",
+    "a football player runs across the field as the referee blows his whistle",
+    "a football player runs past an official carrying a football",
+    "the football player runs the ball past the referee"
    ]
   },
   {
-   "image": "2866974237_e3c1e267c0.jpg",
+   "image": "2363006088_b3e3aa5c0b.jpg",
    "tag": "poor",
-   "sentence_bleu4": 0.023505403213046533,
-   "pred_best": "a man in the <unk>",
-   "pred_other": "a man in a <unk> <unk>",
+   "sentence_bleu4": 0.0,
+   "pred_best": "three children are playing in the grass",
+   "pred_other": "two dogs play in a field",
    "refs": [
-    "a person wearing a bright pink wig and a yellow shirt facing away and looking at the ocean",
-    "a person with neon pink hair and yellow shirt is looking out across a beach",
-    "a person with pink hair looking out at a beach",
-    "girl wearing a pink wig standing on the shore of a beach",
-    "the person at the beach is wearing a pink wig"
+    "a little boy chases chickens",
+    "a young boy chases chickens",
+    "a young boy runs after some chickens",
+    "a young boy wearing white shoes chasing after several chickens",
+    "a young child runs with chickens"
    ]
   }
  ],
