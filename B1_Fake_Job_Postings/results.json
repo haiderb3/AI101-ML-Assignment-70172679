@@ -1,0 +1,645 @@
+{
+ "seed": 42,
+ "raw": {
+  "rows": 17880,
+  "fraud": 866,
+  "md5": "6cf8dba3fc88712d8d1181741874c041"
+ },
+ "clean": {
+  "rows": 17599,
+  "fraud": 856,
+  "exact_duplicates_removed": 281
+ },
+ "missing_pct": {
+  "salary_range": 83.96,
+  "department": 64.58,
+  "required_education": 45.33,
+  "benefits": 40.34,
+  "required_experience": 39.43,
+  "function": 36.1,
+  "industry": 27.42,
+  "employment_type": 19.41,
+  "company_profile": 18.5,
+  "requirements": 15.08,
+  "location": 1.94,
+  "description": 0.01,
+  "title": 0.0,
+  "job_id": 0.0,
+  "telecommuting": 0.0,
+  "has_questions": 0.0,
+  "has_company_logo": 0.0,
+  "fraudulent": 0.0
+ },
+ "words_by_class": {
+  "mean": {
+   "0": 379.24,
+   "1": 283.29
+  },
+  "50%": {
+   "0": 355.0,
+   "1": 229.0
+  },
+  "std": {
+   "0": 206.57,
+   "1": 204.38
+  }
+ },
+ "fraud_by_logo": {
+  "0": 0.1584,
+  "1": 0.0202
+ },
+ "fraud_by_emp": {
+  "Part-time": 0.0946,
+  "(missing)": 0.0688,
+  "Other": 0.0667,
+  "Full-time": 0.0426,
+  "Contract": 0.0284,
+  "Temporary": 0.0084
+ },
+ "split": {
+  "train": {
+   "rows": 12319,
+   "fraud": 599
+  },
+  "val": {
+   "rows": 2640,
+   "fraud": 129
+  },
+  "test": {
+   "rows": 2640,
+   "fraud": 128
+  }
+ },
+ "test_text_seen_in_train": 249,
+ "n_features_combined": 20117,
+ "tuning": [
+  {
+   "model": "Logistic Regression",
+   "hp": {
+    "C": 30
+   },
+   "val_pr_auc": 0.9411451101023917,
+   "threshold": 0.6626920792287547,
+   "val_f1": 0.878048780487805
+  },
+  {
+   "model": "Linear SVM",
+   "hp": {
+    "C": 1
+   },
+   "val_pr_auc": 0.9491449914014873,
+   "threshold": 0.006269726662768482,
+   "val_f1": 0.896
+  },
+  {
+   "model": "Complement NB",
+   "hp": {
+    "alpha": 0.01
+   },
+   "val_pr_auc": 0.8676268482289269,
+   "threshold": 0.9911909488063128,
+   "val_f1": 0.7932489451476793
+  },
+  {
+   "model": "LightGBM",
+   "hp": {
+    "n_estimators": 800,
+    "lr": 0.05,
+    "num_leaves": 15
+   },
+   "val_pr_auc": 0.9484137298451008,
+   "threshold": 0.5153184733908512,
+   "val_f1": 0.884297520661157
+  }
+ ],
+ "tune_log": {
+  "Logistic Regression": [
+   [
+    0.648523947437202,
+    {
+     "C": 0.1
+    }
+   ],
+   [
+    0.8052743259885008,
+    {
+     "C": 0.3
+    }
+   ],
+   [
+    0.8934972326502986,
+    {
+     "C": 1
+    }
+   ],
+   [
+    0.9257912501326288,
+    {
+     "C": 3
+    }
+   ],
+   [
+    0.9376811658214106,
+    {
+     "C": 10
+    }
+   ],
+   [
+    0.9411451101023917,
+    {
+     "C": 30
+    }
+   ]
+  ],
+  "Linear SVM": [
+   [
+    0.686660725940898,
+    {
+     "C": 0.01
+    }
+   ],
+   [
+    0.8420674293604757,
+    {
+     "C": 0.03
+    }
+   ],
+   [
+    0.9230640488538435,
+    {
+     "C": 0.1
+    }
+   ],
+   [
+    0.9458919145192775,
+    {
+     "C": 0.3
+    }
+   ],
+   [
+    0.9491449914014873,
+    {
+     "C": 1
+    }
+   ]
+  ],
+  "Complement NB": [
+   [
+    0.8676268482289269,
+    {
+     "alpha": 0.01
+    }
+   ],
+   [
+    0.867452523171541,
+    {
+     "alpha": 0.03
+    }
+   ],
+   [
+    0.8628646947949925,
+    {
+     "alpha": 0.1
+    }
+   ],
+   [
+    0.823398306198223,
+    {
+     "alpha": 0.3
+    }
+   ],
+   [
+    0.5571253912809795,
+    {
+     "alpha": 1
+    }
+   ]
+  ],
+  "LightGBM": [
+   [
+    0.9358692139501734,
+    {
+     "n_estimators": 300,
+     "lr": 0.05,
+     "num_leaves": 15
+    }
+   ],
+   [
+    0.9382674556835725,
+    {
+     "n_estimators": 300,
+     "lr": 0.05,
+     "num_leaves": 63
+    }
+   ],
+   [
+    0.9379018475821281,
+    {
+     "n_estimators": 300,
+     "lr": 0.1,
+     "num_leaves": 15
+    }
+   ],
+   [
+    0.9414094095595716,
+    {
+     "n_estimators": 300,
+     "lr": 0.1,
+     "num_leaves": 63
+    }
+   ],
+   [
+    0.9484137298451008,
+    {
+     "n_estimators": 800,
+     "lr": 0.05,
+     "num_leaves": 15
+    }
+   ],
+   [
+    0.946761390509296,
+    {
+     "n_estimators": 800,
+     "lr": 0.05,
+     "num_leaves": 63
+    }
+   ],
+   [
+    0.9457811926150996,
+    {
+     "n_estimators": 800,
+     "lr": 0.1,
+     "num_leaves": 15
+    }
+   ],
+   [
+    0.9468798461349937,
+    {
+     "n_estimators": 800,
+     "lr": 0.1,
+     "num_leaves": 63
+    }
+   ]
+  ]
+ },
+ "test": [
+  {
+   "model": "Always 'real' baseline",
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "accuracy": 0.9515151515151515,
+   "pr_auc": 0.048484848484848485,
+   "roc_auc": 0.5,
+   "tp": 0,
+   "fp": 0,
+   "fn": 128,
+   "tn": 2512
+  },
+  {
+   "model": "Logistic Regression",
+   "threshold": 0.6626920792287547,
+   "precision": 0.9224137931034483,
+   "recall": 0.8359375,
+   "f1": 0.8770491803278688,
+   "accuracy": 0.9886363636363636,
+   "pr_auc": 0.9277834879410599,
+   "roc_auc": 0.9894039858678344,
+   "tp": 107,
+   "fp": 9,
+   "fn": 21,
+   "tn": 2503
+  },
+  {
+   "model": "Linear SVM",
+   "threshold": 0.006269726662768482,
+   "precision": 0.907563025210084,
+   "recall": 0.84375,
+   "f1": 0.8744939271255061,
+   "accuracy": 0.9882575757575758,
+   "pr_auc": 0.9305953218941141,
+   "roc_auc": 0.9892578125,
+   "tp": 108,
+   "fp": 11,
+   "fn": 20,
+   "tn": 2501
+  },
+  {
+   "model": "Complement NB",
+   "threshold": 0.9911909488063128,
+   "precision": 0.7666666666666667,
+   "recall": 0.71875,
+   "f1": 0.7419354838709677,
+   "accuracy": 0.9757575757575757,
+   "pr_auc": 0.8499106303876747,
+   "roc_auc": 0.9833580065684713,
+   "tp": 92,
+   "fp": 28,
+   "fn": 36,
+   "tn": 2484
+  },
+  {
+   "model": "LightGBM",
+   "threshold": 0.5153184733908512,
+   "precision": 0.9339622641509434,
+   "recall": 0.7734375,
+   "f1": 0.8461538461538461,
+   "accuracy": 0.9863636363636363,
+   "pr_auc": 0.9280988801052397,
+   "roc_auc": 0.9925358280254777,
+   "tp": 99,
+   "fp": 7,
+   "fn": 29,
+   "tn": 2505
+  }
+ ],
+ "best_model": "Linear SVM",
+ "class_weight_check": [
+  {
+   "class_weight": "None",
+   "threshold": 0.17941324430306868,
+   "precision": 0.8661417322834646,
+   "recall": 0.859375,
+   "f1": 0.8627450980392157,
+   "accuracy": 0.9867424242424242,
+   "pr_auc": 0.9258269421073106,
+   "roc_auc": 0.98937599522293,
+   "tp": 110,
+   "fp": 17,
+   "fn": 18,
+   "tn": 2495,
+   "recall@0.5": 0.7578125
+  },
+  {
+   "class_weight": "balanced",
+   "threshold": 0.6626920792287547,
+   "precision": 0.9224137931034483,
+   "recall": 0.8359375,
+   "f1": 0.8770491803278688,
+   "accuracy": 0.9886363636363636,
+   "pr_auc": 0.9277834879410599,
+   "roc_auc": 0.9894039858678344,
+   "tp": 107,
+   "fp": 9,
+   "fn": 21,
+   "tn": 2503,
+   "recall@0.5": 0.8515625
+  }
+ ],
+ "ablation": [
+  {
+   "features": "structured",
+   "hp": {
+    "C": 0.3
+   },
+   "val_pr_auc": 0.38417020473962826,
+   "threshold": 0.48291600294626263,
+   "precision": 0.41624365482233505,
+   "recall": 0.640625,
+   "f1": 0.5046153846153846,
+   "accuracy": 0.9390151515151515,
+   "pr_auc": 0.5047052400161862,
+   "roc_auc": 0.9282319864649682,
+   "tp": 82,
+   "fp": 115,
+   "fn": 46,
+   "tn": 2397
+  },
+  {
+   "features": "text",
+   "hp": {
+    "C": 1
+   },
+   "val_pr_auc": 0.9205985821193213,
+   "threshold": 0.017234867233192452,
+   "precision": 0.8728813559322034,
+   "recall": 0.8046875,
+   "f1": 0.8373983739837398,
+   "accuracy": 0.9848484848484849,
+   "pr_auc": 0.9064841019535543,
+   "roc_auc": 0.9875534932324841,
+   "tp": 103,
+   "fp": 15,
+   "fn": 25,
+   "tn": 2497
+  },
+  {
+   "features": "combined",
+   "hp": {
+    "C": 1
+   },
+   "val_pr_auc": 0.9491449914014873,
+   "threshold": 0.006269726662768482,
+   "precision": 0.907563025210084,
+   "recall": 0.84375,
+   "f1": 0.8744939271255061,
+   "accuracy": 0.9882575757575758,
+   "pr_auc": 0.9305953218941141,
+   "roc_auc": 0.9892578125,
+   "tp": 108,
+   "fp": 11,
+   "fn": 20,
+   "tn": 2501
+  }
+ ],
+ "seen_unseen": {
+  "all test": {
+   "n": 2640,
+   "fraud": 128,
+   "precision": 0.907563025210084,
+   "recall": 0.84375,
+   "f1": 0.8744939271255061,
+   "accuracy": 0.9882575757575758,
+   "pr_auc": 0.9305953218941141,
+   "roc_auc": 0.9892578125,
+   "tp": 108,
+   "fp": 11,
+   "fn": 20,
+   "tn": 2501
+  },
+  "text unseen in train": {
+   "n": 2391,
+   "fraud": 102,
+   "precision": 0.8817204301075269,
+   "recall": 0.803921568627451,
+   "f1": 0.841025641025641,
+   "accuracy": 0.9870347135089921,
+   "pr_auc": 0.9006991804344966,
+   "roc_auc": 0.9861742862282528,
+   "tp": 82,
+   "fp": 11,
+   "fn": 20,
+   "tn": 2278
+  },
+  "text seen in train": {
+   "n": 249,
+   "fraud": 26,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "accuracy": 1.0,
+   "pr_auc": 1.0,
+   "roc_auc": 1.0,
+   "tp": 26,
+   "fp": 0,
+   "fn": 0,
+   "tn": 223
+  }
+ },
+ "lr_fraud_ngrams": {
+  "link urltoken": 9.827545783334385,
+  "link": 7.374427607528275,
+  "urltoken": 6.173808902907716,
+  "phonetoken": 5.669825213884837,
+  "aptitude staffing": 5.546445078632243,
+  "bottom line": 5.427954039933411,
+  "bottom": 5.0833754345165705,
+  "earn": 4.845987626232268,
+  "hotel": 4.719211661625989,
+  "high school": 4.571950040540006,
+  "csr": 4.567937049330131,
+  "rn": 4.455149684836272,
+  "efficient": 4.373048152519063,
+  "focus is": 4.330397530561049,
+  "excellent communication": 4.290630243723036
+ },
+ "lr_real_ngrams": {
+  "client": -3.9895517326535193,
+  "50": -3.597924375155229,
+  "web": -3.463326632762061,
+  "growing": -3.289527361538091,
+  "an": -3.2329510113518762,
+  "will be": -3.084504409323361,
+  "commission": -3.0655057901484577,
+  "and have": -3.033442998818686,
+  "bank": -3.016912553370895,
+  "exceptional": -3.0074743053676523
+ },
+ "lr_fraud_struct": {
+  "onehot__industry_Oil & Energy": 2.6549942905799955,
+  "onehot__country_AU": 2.446655442406849,
+  "onehot__industry_Accounting": 2.3699297686199143,
+  "onehot__country_PL": 2.215074604862541,
+  "onehot__country_US": 2.167544398597054,
+  "onehot__required_education_Doctorate": 2.079685829456147,
+  "nums__words_benefits": 1.6273569828215655,
+  "onehot__function_Finance": 1.476171793036173,
+  "onehot__country_missing": 1.4726215238960456,
+  "flags__miss_location": 1.4726215238960456
+ },
+ "lr_real_struct": {
+  "onehot__industry_Internet": -3.6528604589191658,
+  "onehot__function_Health Care Provider": -3.520996193787515,
+  "onehot__country_GR": -3.5063324052030986,
+  "nums__len_benefits": -2.319180071204538,
+  "onehot__country_NZ": -2.1896404310989612,
+  "onehot__employment_type_Temporary": -2.189310109011395,
+  "onehot__function_Education": -2.086606796383009,
+  "onehot__industry_Computer Software": -2.0258979324014934
+ },
+ "lgbm_gain_top15": {
+  "flags__miss_company_profile": 0.1194499854807902,
+  "tfidf__leveraging": 0.033760574506280006,
+  "tfidf__on our": 0.02827284733494434,
+  "tfidf__000": 0.024470406649811254,
+  "tfidf__and": 0.017199672920573502,
+  "nums__len_company_profile": 0.01504158870823517,
+  "nums__words_company_profile": 0.013046092537710288,
+  "flags__has_company_logo": 0.01283889185838424,
+  "tfidf__earn": 0.012589895398061436,
+  "onehot__required_education_Bachelor's Degree": 0.01256115698463851,
+  "tfidf__web": 0.012123728327756315,
+  "onehot__country_US": 0.012008213667016545,
+  "tfidf__refined": 0.011761629045982488,
+  "tfidf__encouraged": 0.01130801589171934,
+  "tfidf__as assigned": 0.01127091360850102
+ },
+ "false_positives": [
+  {
+   "title": "Tankage",
+   "location": "MY, 10, Petaling Jaya",
+   "employment_type": "Full-time",
+   "industry": "Oil & Energy",
+   "has_company_logo": "0",
+   "has_questions": "1",
+   "score": "0.678949125367484",
+   "company_profile_missing": "True"
+  },
+  {
+   "title": "Surveyors / Order Takers",
+   "location": "US, AZ, Phoenix",
+   "employment_type": "Part-time",
+   "industry": "Consumer Services",
+   "has_company_logo": "0",
+   "has_questions": "0",
+   "score": "0.5507094395563112",
+   "company_profile_missing": "True"
+  },
+  {
+   "title": "Human Resources",
+   "location": "US, GA, Atlanta",
+   "employment_type": "Contract",
+   "industry": "Human Resources",
+   "has_company_logo": "0",
+   "has_questions": "0",
+   "score": "0.5319108408240285",
+   "company_profile_missing": "True"
+  },
+  {
+   "title": "Warehouse Office Manager",
+   "location": "US, GA, ",
+   "employment_type": "Full-time",
+   "industry": "Warehousing",
+   "has_company_logo": "1",
+   "has_questions": "1",
+   "score": "0.4342410219778896",
+   "company_profile_missing": "True"
+  },
+  {
+   "title": "Staff Accountant",
+   "location": "US, TN, Memphis",
+   "employment_type": "Contract",
+   "industry": "Pharmaceuticals",
+   "has_company_logo": "0",
+   "has_questions": "0",
+   "score": "0.3155790233629676",
+   "company_profile_missing": "True"
+  },
+  {
+   "title": "Medical Receptionist/Scheduler",
+   "location": "US, TX, Arlington",
+   "employment_type": "Part-time",
+   "industry": "Hospital & Health Care",
+   "has_company_logo": "1",
+   "has_questions": "1",
+   "score": "0.10504474376842599",
+   "company_profile_missing": "True"
+  },
+  {
+   "title": " Jr. Business Analyst & Quality Analyst (entry level)",
+   "location": "US, NJ, PISCATAWAY",
+   "employment_type": "Full-time",
+   "industry": "Financial Services",
+   "has_company_logo": "0",
+   "has_questions": "0",
+   "score": "0.09932946918759078",
+   "company_profile_missing": "True"
+  },
+  {
+   "title": "Fine Dining Restaurant Managers",
+   "location": "US, NY, New York",
+   "employment_type": "Full-time",
+   "industry": "Restaurants",
+   "has_company_logo": "0",
+   "has_questions": "0",
+   "score": "0.08789113767298373",
+   "company_profile_missing": "True"
+  }
+ ],
+ "fp_stats": {
+  "fp_no_logo_rate": 0.7272727272727273,
+  "fp_profile_missing_rate": 0.9090909090909091,
+  "test_real_no_logo_rate": 0.18113057324840764,
+  "test_real_profile_missing_rate": 0.160828025477707
+ }
+}
