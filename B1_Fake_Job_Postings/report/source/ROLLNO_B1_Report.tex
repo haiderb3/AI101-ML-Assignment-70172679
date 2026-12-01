@@ -1,0 +1,202 @@
+% AI-101 ML Assignment -- Task B1 report. Compile: pdflatex ROLLNO_B1_Report.tex (twice)
+% ---- Fill in your details here -------------------------------------------
+\newcommand{\StudentName}{[Student Name]}
+\newcommand{\RollNo}{[Roll Number]}
+\newcommand{\Section}{[Section]}
+\newcommand{\GitUser}{[username]}
+% ---------------------------------------------------------------------------
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=18mm,right=18mm,top=18mm,bottom=18mm,columnsep=6mm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=3pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{float,array}
+\definecolor{secgray}{gray}{0.2}
+\titleformat{\section}{\color{secgray}\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 2pt}{2pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{3pt plus 1pt}{1pt}
+\setlength{\textfloatsep}{7pt plus 2pt}
+\setlength{\floatsep}{5pt plus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt}
+\setlength{\tabcolsep}{4pt}
+\pagestyle{plain}
+\raggedbottom
+
+\begin{document}
+\twocolumn[{%
+\begin{center}
+{\small\textsc{The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}}\\[2pt]
+{\LARGE\bfseries Task B1: Detecting Fraudulent Job Postings}\\[5pt]
+{\large \StudentName\quad\textbar\quad Roll No. \RollNo\quad\textbar\quad Section \Section}\\[3pt]
+{\footnotesize Repository: \texttt{https://github.com/\GitUser/AI101-ML-Assignment-\RollNo}\quad\textbar\quad Instructor: Dr. Muhammad Awais, AI Architect}
+\end{center}
+\vspace{-2pt}\hrule\vspace{8pt}
+}]
+
+\section{Introduction}
+Fake job advertisements are used to steal personal data and money from job seekers, so job boards need a filter
+that catches most scams without flooding moderators with false alarms. We built one from each posting's free text
+and structured fields, handled the 1:20 imbalance with class weights and a validation-chosen threshold, and measured
+what each kind of feature contributes.
+\textbf{Main finding:} a class-weighted linear SVM on TF-IDF and structured features reaches fraud F1 0.875 and
+PR-AUC 0.931 on the test set. Combining the two feature types adds 3.7 F1 points over text alone. On postings whose
+text never appeared in training, F1 is 0.841, which is the more realistic estimate.
+
+\section{Problem Statement}
+One example $\mathbf{x}$ is a job posting with five free-text fields (title, company profile, description,
+requirements, benefits), six categorical fields (employment type, experience, education, industry, function,
+location) and three binary flags (telecommuting, company logo, screening questions). We learn
+$f:\mathbf{x}\mapsto y\in\{0,1\}$, where $y=1$ means fraudulent. This is supervised binary classification with
+severe imbalance (4.9\,\% positives). Success is measured by precision, recall and F1 on the fraud class and by
+PR-AUC (average precision). Accuracy is uninformative here, because always predicting ``real'' already scores 95.2\,\%.
+
+\section{Dataset Used}
+We use the Employment Scam Aegean Dataset (EMSCAD) [1] in its Kaggle release [2] (CC0). It contains real job ads from
+the Workable applicant-tracking system (2012--2014), annotated by Workable staff. The file used has 17,880 rows,
+18 columns and 866 frauds (MD5 checked in the notebook). We removed 281 \emph{exact} duplicates (all columns except
+\texttt{job\_id}), leaving 17,599 postings with 856 frauds. In the concatenated text, \texttt{\#URL\_\ldots\#},
+\texttt{\#EMAIL\_\ldots\#} and \texttt{\#PHONE\_\ldots\#} placeholders were mapped to single tokens, and the text was
+lower-cased with punctuation removed. Country was taken from the location field.
+
+\section{Dataset Statistics}
+\begin{table}[H]\centering\footnotesize
+\caption{Dataset statistics (after removing exact duplicates).}\label{tab:stats}
+\begin{tabular}{@{}lr@{}}\toprule
+Property & Value\\\midrule
+Samples (raw $\rightarrow$ clean) & 17,880 $\rightarrow$ 17,599\\
+Inputs (binary/categorical/text) & 3/6/5\\
+Fraudulent & 856 (4.86\,\%)\\
+Missing: salary/dept./benefits/profile (\%) & 84.0/64.6/40.3/18.5\\
+Words/posting, real (mean/median) & 379/355\\
+Words/posting, fraud (mean/median) & 283/229\\
+TF-IDF vocabulary/total features & 20,000/20,117\\
+Train/validation/test & 12,319/2,640/2,640\\
+Frauds in train/validation/test & 599/129/128\\\bottomrule
+\end{tabular}
+\end{table}
+Fraudulent postings are shorter and more often incomplete (Fig.~\ref{fig:eda}). Postings without a company logo are
+fraudulent 15.8\,\% of the time against 2.0\,\% with a logo. Part-time ads have the highest fraud rate (9.5\,\%) and
+temporary ads the lowest (0.8\,\%). We also found that 249 test postings (9.4\,\%) have exactly the same text as a
+training posting, typically the same ad re-posted in another city.
+\begin{figure}[H]\centering
+\includegraphics[width=\columnwidth]{B1_report_fig1_eda.png}
+\caption{(a) Word count per posting by class (log scale). (b) Fraud rate without/with a company logo and by employment type; the dotted line is the overall rate.}\label{fig:eda}
+\end{figure}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{B1_report_fig2_results.png}
+\caption{(a) Test precision--recall curves (average precision in brackets). (b) Linear-SVM confusion matrix at the threshold chosen on validation. (c) Largest LR coefficients among the TF-IDF n-grams.}\label{fig:res}
+\end{figure*}
+
+\section{Methodology}
+\subsection{Learning Setting}
+This is supervised binary classification. We compare Logistic Regression (LR), a linear SVM, Complement Naive Bayes
+(CNB) and LightGBM. The first three are strong on sparse text; LightGBM captures non-linear interactions in the
+structured fields. A single \texttt{ColumnTransformer} in each \texttt{Pipeline} builds two kinds of features.
+\emph{Structured:} 3 flags; 13 missing-value indicators (text, categorical, salary, department, location); one-hot
+top-20 categories (rarer values grouped as infrequent) for 5 categorical fields and country; and log character and word
+counts of each text field, standardised. \emph{Text:} TF-IDF of word uni- and bi-grams.
+
+\subsection{Data Split Approach}
+We use a stratified 70/15/15 train/validation/test split with seed 42, made after de-duplication. Every vectoriser,
+encoder and scaler is fitted on the training split only. Hyperparameters were chosen by validation PR-AUC. The
+decision threshold of each model is the one that maximises validation F1. The test set is used once. Imbalance is
+handled by class weights computed on the training split (\texttt{balanced}, or \texttt{scale\_pos\_weight}=19.6);
+there is no resampling.
+
+\subsection{Parameter Settings}
+\begin{table}[H]\centering\footnotesize
+\caption{Hyperparameters (selected by validation PR-AUC).}\label{tab:hp}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{1.7cm}@{}}\toprule
+Model & Search space / fixed settings & Selected\\\midrule
+TF-IDF & (1,2)-grams, 20k features, \texttt{min\_df}=2, sublinear tf (fixed) & --\\
+LR & $C\in\{0.1,0.3,1,3,10,30\}$; balanced, liblinear & $C=30$\\
+Linear SVM & $C\in\{0.01,0.03,0.1,0.3,1\}$; balanced & $C=1$\\
+Compl.\ NB & $\alpha\in\{0.01,0.03,0.1,0.3,1\}$ & $\alpha=0.01$\\
+LightGBM & trees $\{300,800\}$, lr $\{0.05,0.1\}$, leaves $\{15,63\}$; colsample 0.3, subsample 0.8, min\_child 10 & 800, 0.05, 15\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+Table~\ref{tab:res} reports all models on the same test set, each at its own validation-chosen threshold. The linear
+SVM had the best validation PR-AUC (0.949) and is our selected model. Table~\ref{tab:abl} gives the mandatory ablation.
+\begin{table}[H]\centering\footnotesize
+\caption{Test results, fraud = positive. Best in bold.}\label{tab:res}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Model & Prec. & Rec. & F1 & PR-AUC & ROC-AUC & Acc.\\\midrule
+Always ``real'' & 0.000 & 0.000 & 0.000 & 0.049 & 0.500 & 0.952\\
+LR & 0.922 & 0.836 & \textbf{0.877} & 0.928 & 0.989 & \textbf{0.989}\\
+Linear SVM & 0.908 & \textbf{0.844} & 0.875 & \textbf{0.931} & 0.989 & 0.988\\
+Compl.\ NB & 0.767 & 0.719 & 0.742 & 0.850 & 0.983 & 0.976\\
+LightGBM & \textbf{0.934} & 0.773 & 0.846 & 0.928 & \textbf{0.993} & 0.986\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\caption{Ablation with the linear SVM ($C$ and threshold re-tuned on validation for each feature set), test set.}\label{tab:abl}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Features & Prec. & Rec. & F1 & PR-AUC & ROC-AUC\\\midrule
+Structured only & 0.416 & 0.641 & 0.505 & 0.505 & 0.928\\
+Text only & 0.873 & 0.805 & 0.837 & 0.907 & 0.988\\
+Combined & \textbf{0.908} & \textbf{0.844} & \textbf{0.875} & \textbf{0.931} & \textbf{0.989}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analysis}
+\textbf{Accuracy is a poor metric.} A model that always predicts ``real'' reaches 95.2\,\% test accuracy while catching
+no fraud at all. Real models span only 97.6--98.9\,\% accuracy, while their F1 ranges from 0.74 to 0.88.
+
+\textbf{Text and structured features together.} Text alone already reaches F1 0.837. Adding the structured fields
+raises F1 to 0.875 (+3.7 points) and PR-AUC by 2.4 points. Structured fields alone are weak (F1 0.505), but they
+carry information the words miss: in LightGBM the single most useful feature is \emph{company profile missing}
+(11.9\,\% of total gain), followed by profile length and the company-logo flag.
+
+\textbf{Signals of fraud.} The n-grams with the largest LR weights (Fig.~\ref{fig:res}c) are links and phone numbers
+inside the ad (\emph{link urltoken}, \emph{phonetoken}). These push applicants to contact the poster off the
+platform. Promises of earnings (\emph{earn}) and low-skill or high-school-level roles (\emph{high school},
+\emph{csr}, \emph{hotel}) follow. One strong n-gram, \emph{aptitude staffing}, is a single recruiter's name: the
+model memorises repeat offenders, which helps on this data but will not generalise to new scammers.
+
+\textbf{Leakage check: seen vs.\ unseen text.} On the 249 test postings whose text also occurs in training, the
+model is perfect (F1 1.000). On the 2,391 unseen-text postings (102 frauds) it reaches F1 0.841 and PR-AUC 0.901.
+We would quote 0.84 as the realistic figure for brand-new ads.
+
+\textbf{Imbalance.} With a validation-tuned threshold, class weighting barely changes LR's test F1 (0.863
+unweighted vs.\ 0.877 weighted), but at the default 0.5 threshold it raises recall from 0.758 to 0.852: weighting
+mostly rescales scores, and the validation threshold is what matters.
+
+\textbf{False positives.} The selected model flags 11 real ads. Of these, 91\,\% lack a company profile (16\,\% of
+real test ads do) and 73\,\% lack a logo (18\,\% of real ads). Three examples: ``Tankage'' (Oil \& Energy, Malaysia,
+no logo, two-line description); ``Surveyors / Order Takers'' (part-time, ``get paid \$12 per hour'', apply by phone);
+and ``Human Resources'' (contract, no logo or profile). They look like scams on every surface cue the model relies
+on. Only knowledge of the employer could clear them, so these errors reflect the features available, not the
+classifier. \emph{Limitations:} near-duplicate (not exact) ads remain across splits, LR's best $C$ lies at the edge
+of its grid, and SVM scores are not calibrated probabilities.
+
+\section{Conclusion}
+Sparse linear models on TF-IDF plus a handful of completeness signals (logo, missing profile, text length) detect
+most fraudulent postings (F1 $\approx$ 0.88, PR-AUC 0.93). Accuracy and exact-duplicate leakage overstate
+performance. Next we would group near-duplicate postings in the split, extend the $C$ grid, and test sentence
+embeddings for better generalisation to unseen scammers.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic, model Claude Opus 5.5) to write the notebook code, run the training and evaluation, produce
+the figures and draft the text of this report. The following parts were generated or substantially assisted by AI: all
+cells of \texttt{B1\_notebook.ipynb} and all sections of this report. I verified this content by re-running the
+notebook from top to bottom and checking every number in this report against the notebook output, and by checking the
+methods against the assignment brief and the scikit-learn and LightGBM documentation. All experiments, results and
+analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+{\small
+\section*{References}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\leftskip}{-1em}
+\item[{[1]}] S. Vidros, C. Kolias, G. Kambourakis, L. Akoglu, ``Automatic detection of online recruitment frauds: Characteristics, methods, and a public dataset,'' \emph{Future Internet}, vol.~9, no.~1, p.~6, 2017.
+\item[{[2]}] S. Bansal, ``[Real or Fake] Fake JobPosting Prediction,'' Kaggle, 2020. https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction
+\item[{[3]}] F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, vol.~12, pp.~2825--2830, 2011.
+\item[{[4]}] G. Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{NeurIPS}, 2017.
+\end{itemize}}
+\end{document}

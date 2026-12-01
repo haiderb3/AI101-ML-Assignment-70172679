@@ -1,0 +1,12 @@
+# AI Use Disclosure
+
+This statement covers every task in this repository and matches the AI Use Disclosure section that closes each report.
+
+## A1 — Breast Cancer Diagnosis
+I used Claude (Anthropic, model Claude Opus 5.5) to write the notebook code, run the training and evaluation, produce the figures and draft the text of the report. The following parts were generated or substantially assisted by AI: all cells of `A1_Breast_Cancer/A1_notebook.ipynb` and all sections of `A1_Breast_Cancer/report/`. I verified this content by re-running the notebook from top to bottom, checking every number in the report against the notebook output, and checking the methods against the assignment brief and the scikit-learn documentation. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+## B1 — Fake Job Postings
+I used Claude (Anthropic, model Claude Opus 5.5) to write the notebook code, run the training and evaluation, produce the figures and draft the text of the report. The following parts were generated or substantially assisted by AI: all cells of `B1_Fake_Job_Postings/B1_notebook.ipynb` and all sections of `B1_Fake_Job_Postings/report/`. I verified this content by re-running the notebook from top to bottom, checking every number in the report against the notebook output, and checking the methods against the assignment brief and the scikit-learn and LightGBM documentation. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+## C3 — Image Captioning
+I used Claude (Anthropic, model Claude Opus 5.5) to write the notebook code (including `prepare_captions.py`), run the feature extraction, training and evaluation, produce the figures and draft the text of the report. The following parts were generated or substantially assisted by AI: all cells of `C3_Image_Captioning/C3_notebook.ipynb`, `C3_Image_Captioning/prepare_captions.py` and all sections of `C3_Image_Captioning/report/`. I verified this content by re-running the notebook from top to bottom, checking every number in the report against the notebook output, and checking the methods against the assignment brief, the cited papers and the PyTorch documentation. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
