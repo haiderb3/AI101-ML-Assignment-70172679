@@ -1,0 +1,198 @@
+% AI-101 ML Assignment -- Task C3 report. Compile: pdflatex ROLLNO_C3_Report.tex (twice)
+% ---- Fill in your details here -------------------------------------------
+\newcommand{\StudentName}{[Student Name]}
+\newcommand{\RollNo}{[Roll Number]}
+\newcommand{\Section}{[Section]}
+\newcommand{\GitUser}{[username]}
+% ---------------------------------------------------------------------------
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=18mm,right=18mm,top=18mm,bottom=18mm,columnsep=6mm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=3pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{float,array}
+\definecolor{secgray}{gray}{0.2}
+\titleformat{\section}{\color{secgray}\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 2pt}{2pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{3pt plus 1pt}{1pt}
+\setlength{\textfloatsep}{7pt plus 2pt}
+\setlength{\floatsep}{5pt plus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt}
+\setlength{\tabcolsep}{4pt}
+\pagestyle{plain}
+\raggedbottom
+
+\begin{document}
+\twocolumn[{%
+\begin{center}
+{\small\textsc{The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}}\\[2pt]
+{\Large\bfseries Task C3: Image Captioning with a CNN Encoder and an LSTM Decoder}\\[5pt]
+{\large \StudentName\quad\textbar\quad Roll No. \RollNo\quad\textbar\quad Section \Section}\\[3pt]
+{\footnotesize Repository: \texttt{https://github.com/\GitUser/AI101-ML-Assignment-\RollNo}\quad\textbar\quad Instructor: Dr. Muhammad Awais, AI Architect}
+\end{center}
+\vspace{-2pt}\hrule\vspace{8pt}
+}]
+
+\section{Introduction}
+Automatic image captioning links vision and language. It supports accessibility (alt-text for blind users), image
+search and photo organisation. On Flickr8k we trained two encoder--decoder captioners on top of a frozen ImageNet CNN:
+a ``merge'' model, where the image never enters the LSTM, and a soft-attention model (Show, Attend and Tell) that looks
+at a $7\times7$ grid of image regions while it writes. We compared both with greedy and beam-search decoding.
+\textbf{Main finding:} the attention model with beam search ($k=5$) reaches BLEU-4 0.223 on the test set, against
+0.193 for the best merge configuration. Beam search raises BLEU for both models but makes their captions more
+repetitive and generic.
+
+\section{Problem Statement}
+The input $x$ is an RGB photograph; the output is a caption $y=(w_1,\dots,w_T)$ over a vocabulary $\mathcal V$. This is
+supervised sequence-to-sequence learning (image $\rightarrow$ text). We learn $p_\theta(w_t\mid w_{<t},x)$ by maximum
+likelihood with teacher forcing and decode $\hat y\approx\arg\max_y p_\theta(y\mid x)$. Success is measured by corpus
+BLEU-1 to BLEU-4 against all five human references of each test image. There are three constraints: one image has
+many valid captions, the training set is small (6,000 images), and all training ran on a 2-core CPU with no GPU.
+
+\section{Dataset Used}
+We use Flickr8k [1]: 8,091 Flickr photos of people and animals in everyday scenes, each with five crowd-sourced
+captions, in the Kaggle layout (\texttt{adityajn105/flickr8k}). Kaggle was unreachable from the training machine, so
+the identical \texttt{captions.txt} (40,455 captions) was rebuilt from the original release by a script in the repository. Captions were lower-cased, digits and punctuation were stripped, and one-letter
+tokens other than ``a'' were dropped (no caption became empty). Each caption is wrapped as
+\texttt{<start>}\,\ldots\,\texttt{<end>}, and the 0.03\,\% of training captions longer than 30 words are truncated.
+The vocabulary uses only training captions, with a minimum frequency of 5; rarer words map to \texttt{<unk>}.
+
+\section{Dataset Statistics}
+\begin{table}[H]\centering\footnotesize
+\caption{Dataset statistics.}\label{tab:stats}
+\begin{tabular}{@{}lr@{}}\toprule
+Property & Value\\\midrule
+Images/captions & 8,091/40,455 (5 per image)\\
+Train/val/test images (by image) & 6,000/1,000/1,091\\
+Train/val/test captions & 30,000/5,000/5,455\\
+Caption words (mean/median/p95/max) & 10.8/10/18/36\\
+Train vocab.\ before/after freq.\,$\ge$5 & 7,383/2,542\\
+Train-token coverage of kept vocabulary & 97.5\,\%\\
+Test-reference OOV rate & 3.2\,\%\\
+Missing values & 0\\\bottomrule
+\end{tabular}
+\end{table}
+The most frequent training words are \emph{a, in, the, on, is, and, dog, with, man, of, two, white, black}. Dogs and
+men dominate the corpus, which already hints at the ``safe'' captions the models will prefer.
+\begin{figure}[H]\centering
+\includegraphics[width=\columnwidth]{C3_report_fig1_len_loss.png}
+\caption{(a) Caption length distribution (all splits). (b) Training and validation cross-entropy per token; training stopped 3 epochs after the best validation loss.}\label{fig:lenloss}
+\end{figure}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{C3_report_fig2_examples.png}
+\caption{Six test examples from the attention model with beam $k=5$ (M2), chosen by sentence BLEU-4: three good (green) and three poor (red). M1 is the merge model with beam $k=5$. ``Ref'' is the first of the five references.}\label{fig:ex}
+\end{figure*}
+
+\section{Methodology}
+\subsection{Learning Setting}
+This is supervised seq2seq learning. \emph{Encoder:} a frozen ImageNet-pretrained EfficientNet-B0 [2]. Each image is
+resized to $224\times224$, normalised, and turned into a $7\times7\times1280$ feature grid that is cached once.
+\emph{Model 1 (merge)} [3] passes the average-pooled 1280-d vector through Dense(256, ReLU). The caption prefix goes
+through Embedding(256) and an LSTM(256). The two vectors are \emph{added} and passed through Dense(256) and a softmax.
+\emph{Model 2 (variation: spatial attention)} [4] projects the 49 grid cells to 512-d. At each step an additive
+attention over the cells, a sigmoid gate and an LSTMCell(512) predict the next word; $h_0,c_0$ come from the mean
+feature. Its loss adds the doubly-stochastic attention penalty ($\lambda=1$).
+
+\subsection{Data Split Approach}
+Images were shuffled with seed 42 and split 6,000/1,000/1,091 \emph{by image}, so all five captions of an image stay in
+the same split. The vocabulary is built from training captions only. Validation loss drives early stopping, and
+validation BLEU-4 chose the preferred decoder (attention, beam $k=5$) before the test set was touched. The test set
+was used once. NumPy and PyTorch seeds are both 42.
+
+\subsection{Parameter Settings}
+\begin{table}[H]\centering\footnotesize
+\caption{Architecture and training settings (no grid search for Pool C).}\label{tab:hp}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.8cm}@{}}\toprule
+Setting & M1 merge & M2 attention\\\midrule
+Image input & pooled 1280 $\rightarrow$ 256 & $49\times1280\rightarrow512$, att.\ dim 256\\
+Embedding / hidden & 256 / LSTM 256 & 256 / LSTMCell 512\\
+Dropout & 0.5 (image, embedding) & 0.5 (before softmax)\\
+Parameters & 2.23 M & 6.29 M\\
+Optimiser, lr & Adam, $10^{-3}$ & Adam, $4\times10^{-4}$\\
+Batch, grad.\ clip & 64, 5.0 & 64, 5.0\\
+Epochs (max 20) & best 5, stopped 8 & best 9, stopped 12\\
+Early stopping & val CE, patience 3 & val CE, patience 3\\
+Train time (CPU) & 31.6 min & 55.7 min\\\bottomrule
+\end{tabular}
+\end{table}
+\noindent Decoding was greedy or beam search ($k=3,5$) on summed log-probability with no length penalty, up to 31
+tokens, and with \texttt{<pad>/<start>/<unk>} masked out. The hardware was a 2-core Intel Xeon CPU (2.3\,GHz) with no
+GPU. Feature caching took 9.8\,min. The CPU was shared with other jobs for part of the run, so the training times in Table~\ref{tab:hp} are upper bounds.
+
+\section{Results and Analysis}
+\subsection{Results}
+\begin{table}[H]\centering\footnotesize
+\caption{Test results (1,091 images, 5 references each). ``Words'' = distinct words used across all generated captions; ``Uniq.'' = distinct captions. Best BLEU in bold.}\label{tab:res}
+\begin{tabular}{@{}llccccccc@{}}\toprule
+Model & Dec. & B-1 & B-2 & B-3 & B-4 & Len & Words & Uniq.\\\midrule
+M1 merge & greedy & .557 & .381 & .253 & .166 & 11.3 & 357 & 935\\
+ & beam 3 & .592 & .410 & .281 & .191 & 10.3 & 325 & 862\\
+ & beam 5 & .599 & .416 & .284 & .193 & 9.7 & 309 & 819\\
+M2 attn. & greedy & .588 & .412 & .280 & .186 & 10.7 & 364 & 999\\
+ & beam 3 & .624 & .445 & .312 & .214 & 9.8 & 346 & 963\\
+ & beam 5 & \textbf{.631} & \textbf{.455} & \textbf{.322} & \textbf{.223} & 9.3 & 343 & 927\\\midrule
+\multicolumn{2}{@{}l}{Human refs.} & -- & -- & -- & -- & 10.8 & 3,338 & --\\\bottomrule
+\end{tabular}
+\end{table}
+Attention beats merge under every decoder, by 2.0--3.0 BLEU-4 points. On validation the same ordering holds (best
+BLEU-4 0.226 for M2 with beam 5, 0.189 for M1 with beam 3). The attention model also reaches a lower validation loss
+(2.724 vs.\ 2.797, Fig.~\ref{fig:lenloss}b). Both models overfit after 5--9 epochs: training loss keeps falling while
+validation loss rises. Fig.~\ref{fig:ex} shows examples.
+
+\subsection{Analysis}
+\textbf{Beam search: higher BLEU, more generic captions.} Beam search raises BLEU-4 by 2.7 (M1) and 3.7 (M2) points
+over greedy decoding. Without a length penalty, it also shortens captions (M2: 10.7 to 9.3 words) and shrinks
+diversity: distinct captions fall from 999 to 927 and distinct words from 364 to 343. For M1 with beam 5, ``two dogs
+play in the grass'' is produced for 14 different test images. Beam search finds the high-probability caption, and on
+this corpus that is the generic one, which BLEU rewards because it shares common n-grams with many references.
+
+\textbf{Why safe, repetitive captions.} Maximum-likelihood training on 6k images pushes the decoder towards the mode
+of the caption distribution (\emph{dog}, \emph{man}, \emph{grass}, \emph{running}). The best model uses only 343
+distinct words on the test set, against 3,338 in the references: about 13\,\% of its 2,542-word vocabulary. It is
+fluent but under-specific.
+
+\textbf{Common errors} (best configuration, automatic check against all 5 references). A generated colour word
+appears in no reference 42\,\% of the time (288/680), a count word (two, three, group, \ldots) 52\,\% of the time
+(162/309), and an \emph{-ing} action 60\,\% of the time (598/990). The last figure is an upper bound, because
+synonyms (``runs''/``running'') also count as misses. Gender is contradicted by the references in 17.5\,\% of
+captions that use a gendered word (106/606). The model writes male words for 407 images and female words for 234, a
+1.74:1 ratio, while the references use 597:319 (1.87:1), so it inherits the dataset's male skew. The poor examples in
+Fig.~\ref{fig:ex} show these failures: a man and a woman in costumes become ``two women walking down the street'', an
+American-football player becomes ``two girls playing soccer'', and a boy chasing chickens becomes ``three children''.
+Grammar is almost always correct.
+
+\textbf{Limitations.} BLEU rewards n-gram overlap, not correctness. The encoder is frozen and trained on ImageNet
+rather than captioning data. The optional zero-shot BLIP comparison was not run, because the Hugging Face Hub was not
+reachable from the training machine.
+
+\section{Conclusion}
+Spatial attention over a frozen EfficientNet-B0 grid outperformed the merge architecture at every decoding setting
+(best test BLEU-4 0.223). Beam search added 2.7--3.7 BLEU-4 points but produced shorter and more generic captions.
+Next we would fine-tune the last CNN blocks, add a length penalty or diversity-promoting beam search, and compare
+against a pretrained vision--language model such as BLIP.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic, model Claude Opus 5.5) to write the notebook code and \texttt{prepare\_captions.py}, run the
+feature extraction, training and evaluation, produce the figures and draft the text of this report. The following
+parts were generated or substantially assisted by AI: all cells of \texttt{C3\_notebook.ipynb}, the data-preparation
+script and all sections of this report. I verified this content by re-running the notebook from top to bottom and
+checking every number in this report against the notebook output, and by checking the methods against the assignment
+brief, the cited papers and the PyTorch documentation. All experiments, results and analysis in this report were
+produced and checked by me, and I take full responsibility for this work.
+
+{\small
+\section*{References}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\leftskip}{-1em}
+\item[{[1]}] M. Hodosh, P. Young, J. Hockenmaier, ``Framing image description as a ranking task: Data, models and evaluation metrics,'' \emph{JAIR}, vol.~47, pp.~853--899, 2013. Kaggle: adityajn105/flickr8k.
+\item[{[2]}] M. Tan, Q. V. Le, ``EfficientNet: Rethinking model scaling for convolutional neural networks,'' in \emph{ICML}, 2019. Weights: \texttt{efficientnet\_pytorch} (L. Melas-Kyriazi).
+\item[{[3]}] M. Tanti, A. Gatt, K. P. Camilleri, ``Where to put the image in an image caption generator,'' \emph{Natural Language Engineering}, vol.~24, no.~3, pp.~467--489, 2018.
+\item[{[4]}] K. Xu \emph{et al.}, ``Show, attend and tell: Neural image caption generation with visual attention,'' in \emph{ICML}, 2015.
+\item[{[5]}] S. Vinodababu, ``a-PyTorch-Tutorial-to-Image-Captioning,'' GitHub, 2019 (attention decoder and beam-search structure adapted).
+\item[{[6]}] K. Papineni \emph{et al.}, ``BLEU: a method for automatic evaluation of machine translation,'' in \emph{ACL}, 2002; S. Bird \emph{et al.}, NLTK.
+\end{itemize}}
+\end{document}
