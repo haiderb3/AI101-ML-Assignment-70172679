@@ -1,0 +1,30 @@
+# Datasets are never committed (see each task's data/README.md)
+data/*
+*/data/*
+!*/data/README.md
+
+# Model weights, caches and large binaries
+*.pt
+*.pth
+*.h5
+*.pkl
+*.npy
+*.npz
+*.zip
+artifacts/
+*/artifacts/
+
+# Environments and editor files
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# LaTeX build by-products (the compiled PDF is kept)
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
