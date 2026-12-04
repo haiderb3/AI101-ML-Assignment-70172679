@@ -1,19 +1,19 @@
-# AI101-ML-Assignment-ROLLNO
+# AI101-ML-Assignment-70172679
 
 **AI-101 Introduction to Artificial Intelligence — Machine Learning Assignment: Three Data Modalities**
 The University of Lahore, Department of Intelligent Systems · Instructor: Dr. Muhammad Awais · Fall 2026
 
 | Name | Roll No. | Section |
 |---|---|---|
-| [Student Name] | [Roll Number] | [Section] |
+| Haider Ali Babar | 70172679 | A |
 
 ## Graded tasks (one per pool)
 
 | Pool | Task | Notebook | Report |
 |---|---|---|---|
-| A — Numerical | **A1** Breast Cancer Diagnosis | [A1_notebook.ipynb](A1_Breast_Cancer/A1_notebook.ipynb) | [ROLLNO_A1_Report.pdf](A1_Breast_Cancer/report/ROLLNO_A1_Report.pdf) |
-| B — Numerical + Text | **B1** Fake Job Postings | [B1_notebook.ipynb](B1_Fake_Job_Postings/B1_notebook.ipynb) | [ROLLNO_B1_Report.pdf](B1_Fake_Job_Postings/report/ROLLNO_B1_Report.pdf) |
-| C — Sequence-to-Sequence | **C3** Image Captioning | [C3_notebook.ipynb](C3_Image_Captioning/C3_notebook.ipynb) | [ROLLNO_C3_Report.pdf](C3_Image_Captioning/report/ROLLNO_C3_Report.pdf) |
+| A — Numerical | **A1** Breast Cancer Diagnosis | [A1_notebook.ipynb](A1_Breast_Cancer/A1_notebook.ipynb) | [70172679_A1_Report.pdf](A1_Breast_Cancer/report/70172679_A1_Report.pdf) |
+| B — Numerical + Text | **B1** Fake Job Postings | [B1_notebook.ipynb](B1_Fake_Job_Postings/B1_notebook.ipynb) | [70172679_B1_Report.pdf](B1_Fake_Job_Postings/report/70172679_B1_Report.pdf) |
+| C — Sequence-to-Sequence | **C3** Image Captioning | [C3_notebook.ipynb](C3_Image_Captioning/C3_notebook.ipynb) | [70172679_C3_Report.pdf](C3_Image_Captioning/report/70172679_C3_Report.pdf) |
 
 Bonus tasks: none.
 
@@ -28,7 +28,7 @@ Bonus tasks: none.
 ## Repository layout
 
 ```
-AI101-ML-Assignment-ROLLNO/
+AI101-ML-Assignment-70172679/
 ├── README.md               this file
 ├── AI_DISCLOSURE.md        AI-use statement for every task
 ├── requirements.txt        pinned package versions
@@ -37,7 +37,7 @@ AI101-ML-Assignment-ROLLNO/
 │   ├── A1_notebook.ipynb   executed, with outputs
 │   ├── results.json        every reported number, written by the notebook
 │   ├── figures/            all figures saved by the notebook
-│   ├── report/             ROLLNO_A1_Report.pdf + source/ (LaTeX + figures)
+│   ├── report/             70172679_A1_Report.pdf + source/ (LaTeX + figures)
 │   └── data/README.md      how to get the data
 ├── B1_Fake_Job_Postings/   same layout
 └── C3_Image_Captioning/    same layout (+ prepare_captions.py)
